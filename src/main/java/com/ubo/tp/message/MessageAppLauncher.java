@@ -4,6 +4,7 @@ import main.java.com.ubo.tp.message.core.DataManager;
 import main.java.com.ubo.tp.message.core.database.Database;
 import main.java.com.ubo.tp.message.core.database.DbConnector;
 import main.java.com.ubo.tp.message.core.database.EntityManager;
+import main.java.com.ubo.tp.message.core.session.Session;
 import main.java.com.ubo.tp.message.ihm.DatabaseObserverConsole;
 import main.java.com.ubo.tp.message.ihm.MessageApp;
 import mock.MessageAppMock;
@@ -38,12 +39,14 @@ public class MessageAppLauncher {
 
 		DbConnector dbConnector = new DbConnector(database);
 
+		Session session = new Session();
+
 		if (IS_MOCK_ENABLED) {
 			MessageAppMock mock = new MessageAppMock(dbConnector, dataManager);
 			mock.showGUI();
 		}
 
-		MessageApp messageApp = new MessageApp(dataManager);
+		MessageApp messageApp = new MessageApp(dataManager, dbConnector, database, session);
 		messageApp.init();
 		messageApp.show();
 

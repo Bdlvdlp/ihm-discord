@@ -7,17 +7,39 @@ import javax.swing.JOptionPane;
 import javax.swing.UIManager;
 
 import main.java.com.ubo.tp.message.core.DataManager;
+import main.java.com.ubo.tp.message.core.database.DbConnector;
+import main.java.com.ubo.tp.message.core.database.IDatabase;
+import main.java.com.ubo.tp.message.core.session.ISession;
+import main.java.com.ubo.tp.message.core.session.ISessionObserver;
+import main.java.com.ubo.tp.message.datamodel.User;
+import main.java.com.ubo.tp.message.ihm.login.LoginController;
+import main.java.com.ubo.tp.message.ihm.login.LoginView;
 
 /**
  * Classe principale l'application.
  *
  * @author S.Lucas
  */
-public class MessageApp {
+public class MessageApp implements ISessionObserver {
+	/**
+	 * Gestionnaire de données.
+	 */
+	protected DataManager mDataManager;
+
+	/**
+	 * Connecteur à la base de données.
+	 */
+	protected DbConnector mDbConnector;
+
 	/**
 	 * Base de données.
 	 */
-	protected DataManager mDataManager;
+	protected IDatabase mDatabase;
+
+	/**
+	 * Session utilisateur.
+	 */
+	protected ISession mSession;
 
 	/**
 	 * Vue principale de l'application.
@@ -25,12 +47,31 @@ public class MessageApp {
 	protected MessageAppMainView mMainView;
 
 	/**
+	 * Vue de login.
+	 */
+	protected LoginView mLoginView;
+
+	/**
+	 * Contrôleur de login.
+	 */
+	protected LoginController mLoginController;
+
+	/**
 	 * Constructeur.
 	 *
 	 * @param dataManager
+	 * @param dbConnector
+	 * @param database
+	 * @param session
 	 */
-	public MessageApp(DataManager dataManager) {
+	public MessageApp(DataManager dataManager, DbConnector dbConnector, IDatabase database, ISession session) {
 		this.mDataManager = dataManager;
+		this.mDbConnector = dbConnector;
+		this.mDatabase = database;
+		this.mSession = session;
+
+		// S'abonner aux événements de session
+		this.mSession.addObserver(this);
 	}
 
 	/**
@@ -62,7 +103,15 @@ public class MessageApp {
 	 * Initialisation de l'interface graphique.
 	 */
 	protected void initGui() {
+		// Création de la vue principale
 		mMainView = new MessageAppMainView();
+
+		// Création de la vue de login
+		mLoginView = new LoginView();
+		mLoginController = new LoginController(mLoginView, mDbConnector, mDatabase, mSession);
+
+		// Afficher le panneau de login dans la fenêtre principale
+		mMainView.setContentPane(mLoginView);
 	}
 
 	/**
@@ -123,7 +172,36 @@ public class MessageApp {
 		mDataManager.setExchangeDirectory(directoryPath);
 	}
 
+	/**
+	 * Affiche l'application.
+	 */
 	public void show() {
 		mMainView.setVisible(true);
+	}
+
+	/**
+	 * Affiche la vue principale après connexion.
+	 */
+	private void showMainContent() {
+		// TODO: Remplacer par le vrai contenu de l'application
+		mMainView.setContentPane(mMainView.getContentPane());
+		mMainView.revalidate();
+		mMainView.repaint();
+	}
+
+	@Override
+	public void notifyLogin(User connectedUser) {
+		System.out.println("[SESSION] Utilisateur connecté : " + connectedUser.getName() + " (@" + connectedUser.getUserTag() + ")");
+		// Ici on pourrait basculer vers la vue principale de l'application
+		// showMainContent();
+	}
+
+	@Override
+	public void notifyLogout() {
+		System.out.println("[SESSION] Utilisateur déconnecté");
+		// Revenir à l'écran de login
+		mMainView.setContentPane(mLoginView);
+		mMainView.revalidate();
+		mMainView.repaint();
 	}
 }
