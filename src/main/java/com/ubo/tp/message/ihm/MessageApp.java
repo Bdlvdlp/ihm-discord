@@ -108,7 +108,7 @@ public class MessageApp implements ISessionObserver {
 
 		// Création de la vue de login
 		mLoginView = new LoginView();
-		mLoginController = new LoginController(mLoginView, mDbConnector, mDatabase, mSession);
+		mLoginController = new LoginController(mLoginView, mDbConnector, mDataManager, mDatabase, mSession);
 
 		// Afficher le panneau de login dans la fenêtre principale
 		mMainView.setContentPane(mLoginView);

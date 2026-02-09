@@ -7,6 +7,7 @@ import java.awt.Insets;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 /**
@@ -23,6 +24,11 @@ public class SignUpPanel extends JPanel {
 	 * Champ de saisie du tag.
 	 */
 	protected JTextField mTagField;
+
+	/**
+	 * Champ de saisie du mot de passe.
+	 */
+	protected JPasswordField mPasswordField;
 
 	/**
 	 * Bouton de création de compte.
@@ -108,10 +114,34 @@ public class SignUpPanel extends JPanel {
 			0, 0
 		));
 
+		// Label mot de passe
+		JLabel passwordLabel = new JLabel("Mot de passe :");
+		this.add(passwordLabel, new GridBagConstraints(
+			0, 3,
+			1, 1,
+			0, 0,
+			GridBagConstraints.EAST,
+			GridBagConstraints.NONE,
+			new Insets(5, 10, 5, 5),
+			0, 0
+		));
+
+		// Champ mot de passe
+		mPasswordField = new JPasswordField(20);
+		this.add(mPasswordField, new GridBagConstraints(
+			1, 3,
+			1, 1,
+			1, 0,
+			GridBagConstraints.WEST,
+			GridBagConstraints.HORIZONTAL,
+			new Insets(5, 5, 5, 10),
+			0, 0
+		));
+
 		// Bouton créer compte
 		mSignUpButton = new JButton("Créer un compte");
 		this.add(mSignUpButton, new GridBagConstraints(
-			0, 3,
+			0, 4,
 			2, 1,
 			0, 0,
 			GridBagConstraints.CENTER,
@@ -123,7 +153,7 @@ public class SignUpPanel extends JPanel {
 		// Bouton basculer vers connexion
 		mSwitchToSignInButton = new JButton("Déjà un compte ? Se connecter");
 		this.add(mSwitchToSignInButton, new GridBagConstraints(
-			0, 4,
+			0, 5,
 			2, 1,
 			0, 0,
 			GridBagConstraints.CENTER,
@@ -148,6 +178,13 @@ public class SignUpPanel extends JPanel {
 	}
 
 	/**
+	 * Retourne le mot de passe saisi.
+	 */
+	public String getPassword() {
+		return new String(mPasswordField.getPassword()).trim();
+	}
+
+	/**
 	 * Retourne le bouton de création de compte.
 	 */
 	public JButton getSignUpButton() {
@@ -167,5 +204,6 @@ public class SignUpPanel extends JPanel {
 	public void reset() {
 		mNameField.setText("");
 		mTagField.setText("");
+		mPasswordField.setText("");
 	}
 }

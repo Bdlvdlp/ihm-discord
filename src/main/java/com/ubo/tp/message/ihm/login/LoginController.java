@@ -4,6 +4,7 @@ import java.util.Set;
 
 import javax.swing.JOptionPane;
 
+import main.java.com.ubo.tp.message.core.DataManager;
 import main.java.com.ubo.tp.message.core.database.IDatabase;
 import main.java.com.ubo.tp.message.core.database.DbConnector;
 import main.java.com.ubo.tp.message.core.session.ISession;
@@ -25,6 +26,11 @@ public class LoginController {
 	protected DbConnector mDbConnector;
 
 	/**
+	 * Gestionnaire de données.
+	 */
+	protected DataManager mDataManager;
+
+	/**
 	 * Base de données.
 	 */
 	protected IDatabase mDatabase;
@@ -37,9 +43,10 @@ public class LoginController {
 	/**
 	 * Constructeur.
 	 */
-	public LoginController(LoginView loginView, DbConnector dbConnector, IDatabase database, ISession session) {
+	public LoginController(LoginView loginView, DbConnector dbConnector, DataManager dataManager, IDatabase database, ISession session) {
 		this.mLoginView = loginView;
 		this.mDbConnector = dbConnector;
+		this.mDataManager = dataManager;
 		this.mDatabase = database;
 		this.mSession = session;
 
@@ -63,6 +70,7 @@ public class LoginController {
 	private void handleSignUp() {
 		String name = mLoginView.getSignUpPanel().getName();
 		String tag = mLoginView.getSignUpPanel().getTag();
+		String password = mLoginView.getSignUpPanel().getPassword();
 
 		// Validation des champs obligatoires (SRS-MAP-USR-002)
 		if (name.isEmpty() || tag.isEmpty()) {
@@ -87,8 +95,11 @@ public class LoginController {
 		}
 
 		// Création de l'utilisateur (SRS-MAP-USR-001)
-		User newUser = new User(tag, "", name);
+		User newUser = new User(tag, password, name);
 		mDbConnector.addUser(newUser);
+
+		// Écriture du fichier utilisateur pour persistance
+		mDataManager.sendUser(newUser);
 
 		// Connexion automatique après inscription
 		mSession.connect(newUser);
