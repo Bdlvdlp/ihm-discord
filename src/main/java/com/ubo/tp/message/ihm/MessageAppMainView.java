@@ -6,16 +6,22 @@ import javax.swing.JMenu;
 import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JOptionPane;
+import main.java.com.ubo.tp.message.core.session.ISession;
 
 /**
  * Classe de la vue principale de l'application.
  */
 public class MessageAppMainView extends JFrame {
 
+	private ISession mSession;
+
+	private JMenu disconnectMenu; // pour stocker la référence du menu de déconnexion et pouvoir le mettre à jour
+	
 	/**
 	 * Constructeur.
 	 */
-	public MessageAppMainView() {
+	public MessageAppMainView(ISession session) {
+		this.mSession = session;
 		this.initGui();
 	}
 
@@ -47,13 +53,25 @@ public class MessageAppMainView extends JFrame {
 	/**
 	 * Initialisation de la barre de menu.
 	 */
+	
+
 	private void initMenuBar() {
 		JMenuBar menuBar = new JMenuBar();
 
 		menuBar.add(this.createFileMenu());
 		menuBar.add(this.createHelpMenu());
+		this.disconnectMenu = this.createDisconnectMenu();
+		disconnectMenu.setEnabled(mSession.getConnectedUser() != null);
+		menuBar.add(disconnectMenu);
 
 		this.setJMenuBar(menuBar);
+	}
+
+	// Méthode pour mettre à jour l'état du menu
+	public void updateDisconnectMenuState() {
+		if (disconnectMenu != null) {
+			disconnectMenu.setEnabled(mSession.getConnectedUser() != null);
+		}
 	}
 
 	/**
@@ -99,4 +117,21 @@ public class MessageAppMainView extends JFrame {
 			logoIcon
 		);
 	}
+
+	/**
+	 * Création du menu de déconnexion.
+	 */
+	private JMenu createDisconnectMenu() {
+		JMenu disconnectMenu = new JMenu("Déconnexion");
+
+		JMenuItem disconnectItem = new JMenuItem("Se déconnecter");
+		disconnectItem.setIcon(new ImageIcon(getClass().getResource("/images/logout.png")));
+		disconnectItem.setToolTipText("Se déconnecter");
+		disconnectItem.addActionListener(e -> this.mSession.disconnect());
+
+		disconnectMenu.add(disconnectItem);
+
+		return disconnectMenu;
+	}
+		
 }

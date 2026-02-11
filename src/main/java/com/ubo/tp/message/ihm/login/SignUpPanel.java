@@ -10,6 +10,8 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
+import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
+
 /**
  * Panneau d'inscription (création de compte).
  */
@@ -52,108 +54,117 @@ public class SignUpPanel extends JPanel {
 	 */
 	private void initGui() {
 		this.setLayout(new GridBagLayout());
+		DiscordTheme.stylePanel(this);
 
 		// Label titre
 		JLabel titleLabel = new JLabel("Créer un compte");
-		titleLabel.setFont(titleLabel.getFont().deriveFont(20f));
+		DiscordTheme.styleTitleLabel(titleLabel);
 		this.add(titleLabel, new GridBagConstraints(
-			0, 0,  // gridx, gridy
-			2, 1,  // gridwidth, gridheight
-			0, 0,  // weightx, weighty
-			GridBagConstraints.CENTER,  // anchor
-			GridBagConstraints.NONE,    // fill
-			new Insets(10, 10, 20, 10), // insets
-			0, 0   // ipadx, ipady
-		));
-
-		// Label nom
-		JLabel nameLabel = new JLabel("Nom :");
-		this.add(nameLabel, new GridBagConstraints(
-			0, 1,
-			1, 1,
 			0, 0,
-			GridBagConstraints.EAST,
-			GridBagConstraints.NONE,
-			new Insets(5, 10, 5, 5),
-			0, 0
-		));
-
-		// Champ nom
-		mNameField = new JTextField(20);
-		this.add(mNameField, new GridBagConstraints(
-			1, 1,
-			1, 1,
-			1, 0,
-			GridBagConstraints.WEST,
-			GridBagConstraints.HORIZONTAL,
-			new Insets(5, 5, 5, 10),
-			0, 0
-		));
-
-		// Label tag
-		JLabel tagLabel = new JLabel("Tag (@) :");
-		this.add(tagLabel, new GridBagConstraints(
-			0, 2,
-			1, 1,
-			0, 0,
-			GridBagConstraints.EAST,
-			GridBagConstraints.NONE,
-			new Insets(5, 10, 5, 5),
-			0, 0
-		));
-
-		// Champ tag
-		mTagField = new JTextField(20);
-		this.add(mTagField, new GridBagConstraints(
-			1, 2,
-			1, 1,
-			1, 0,
-			GridBagConstraints.WEST,
-			GridBagConstraints.HORIZONTAL,
-			new Insets(5, 5, 5, 10),
-			0, 0
-		));
-
-		// Label mot de passe
-		JLabel passwordLabel = new JLabel("Mot de passe :");
-		this.add(passwordLabel, new GridBagConstraints(
-			0, 3,
-			1, 1,
-			0, 0,
-			GridBagConstraints.EAST,
-			GridBagConstraints.NONE,
-			new Insets(5, 10, 5, 5),
-			0, 0
-		));
-
-		// Champ mot de passe
-		mPasswordField = new JPasswordField(20);
-		this.add(mPasswordField, new GridBagConstraints(
-			1, 3,
-			1, 1,
-			1, 0,
-			GridBagConstraints.WEST,
-			GridBagConstraints.HORIZONTAL,
-			new Insets(5, 5, 5, 10),
-			0, 0
-		));
-
-		// Bouton créer compte
-		mSignUpButton = new JButton("Créer un compte");
-		this.add(mSignUpButton, new GridBagConstraints(
-			0, 4,
 			2, 1,
 			0, 0,
 			GridBagConstraints.CENTER,
 			GridBagConstraints.NONE,
-			new Insets(20, 10, 5, 10),
+			new Insets(10, 10, 30, 10),
 			0, 0
 		));
 
-		// Bouton basculer vers connexion
-		mSwitchToSignInButton = new JButton("Déjà un compte ? Se connecter");
-		this.add(mSwitchToSignInButton, new GridBagConstraints(
+		// Label nom
+		JLabel nameLabel = new JLabel("NOM D'UTILISATEUR");
+		DiscordTheme.styleLabel(nameLabel);
+		this.add(nameLabel, new GridBagConstraints(
+			0, 1,
+			2, 1,
+			0, 0,
+			GridBagConstraints.WEST,
+			GridBagConstraints.NONE,
+			new Insets(5, 10, 5, 10),
+			0, 0
+		));
+
+		// Champ nom
+		mNameField = new JTextField(25);
+		DiscordTheme.styleTextField(mNameField);
+		this.add(mNameField, new GridBagConstraints(
+			0, 2,
+			2, 1,
+			1, 0,
+			GridBagConstraints.CENTER,
+			GridBagConstraints.HORIZONTAL,
+			new Insets(0, 10, 15, 10),
+			0, 0
+		));
+
+		// Label tag
+		JLabel tagLabel = new JLabel("TAG");
+		DiscordTheme.styleLabel(tagLabel);
+		this.add(tagLabel, new GridBagConstraints(
+			0, 3,
+			2, 1,
+			0, 0,
+			GridBagConstraints.WEST,
+			GridBagConstraints.NONE,
+			new Insets(5, 10, 5, 10),
+			0, 0
+		));
+
+		// Champ tag
+		mTagField = new JTextField(25);
+		DiscordTheme.styleTextField(mTagField);
+		this.add(mTagField, new GridBagConstraints(
+			0, 4,
+			2, 1,
+			1, 0,
+			GridBagConstraints.CENTER,
+			GridBagConstraints.HORIZONTAL,
+			new Insets(0, 10, 15, 10),
+			0, 0
+		));
+
+		// Label mot de passe
+		JLabel passwordLabel = new JLabel("MOT DE PASSE");
+		DiscordTheme.styleLabel(passwordLabel);
+		this.add(passwordLabel, new GridBagConstraints(
 			0, 5,
+			2, 1,
+			0, 0,
+			GridBagConstraints.WEST,
+			GridBagConstraints.NONE,
+			new Insets(5, 10, 5, 10),
+			0, 0
+		));
+
+		// Champ mot de passe
+		mPasswordField = new JPasswordField(25);
+		DiscordTheme.stylePasswordField(mPasswordField);
+		this.add(mPasswordField, new GridBagConstraints(
+			0, 6,
+			2, 1,
+			1, 0,
+			GridBagConstraints.CENTER,
+			GridBagConstraints.HORIZONTAL,
+			new Insets(0, 10, 20, 10),
+			0, 0
+		));
+
+		// Bouton créer compte
+		mSignUpButton = new JButton("Continuer");
+		DiscordTheme.stylePrimaryButton(mSignUpButton);
+		this.add(mSignUpButton, new GridBagConstraints(
+			0, 7,
+			2, 1,
+			1, 0,
+			GridBagConstraints.CENTER,
+			GridBagConstraints.HORIZONTAL,
+			new Insets(10, 10, 10, 10),
+			0, 10
+		));
+
+		// Bouton basculer vers connexion (avec HTML pour colorier "Se connecter")
+		mSwitchToSignInButton = new JButton("<html>Tu as déjà un compte ? <font color='#5865F2'>Se connecter</font></html>");
+		DiscordTheme.styleLinkButton(mSwitchToSignInButton);
+		this.add(mSwitchToSignInButton, new GridBagConstraints(
+			0, 8,
 			2, 1,
 			0, 0,
 			GridBagConstraints.CENTER,

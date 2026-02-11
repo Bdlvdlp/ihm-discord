@@ -9,6 +9,8 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
+
 /**
  * Panneau de connexion.
  */
@@ -41,60 +43,65 @@ public class SignInPanel extends JPanel {
 	 */
 	private void initGui() {
 		this.setLayout(new GridBagLayout());
+		DiscordTheme.stylePanel(this);
 
 		// Label titre
-		JLabel titleLabel = new JLabel("Connexion");
-		titleLabel.setFont(titleLabel.getFont().deriveFont(20f));
+		JLabel titleLabel = new JLabel("Content de te revoir !");
+		DiscordTheme.styleTitleLabel(titleLabel);
 		this.add(titleLabel, new GridBagConstraints(
 			0, 0,
 			2, 1,
 			0, 0,
 			GridBagConstraints.CENTER,
 			GridBagConstraints.NONE,
-			new Insets(10, 10, 20, 10),
+			new Insets(10, 10, 30, 10),
 			0, 0
 		));
 
 		// Label tag
-		JLabel tagLabel = new JLabel("Tag (@) :");
+		JLabel tagLabel = new JLabel("TAG");
+		DiscordTheme.styleLabel(tagLabel);
 		this.add(tagLabel, new GridBagConstraints(
 			0, 1,
-			1, 1,
+			2, 1,
 			0, 0,
-			GridBagConstraints.EAST,
+			GridBagConstraints.WEST,
 			GridBagConstraints.NONE,
-			new Insets(5, 10, 5, 5),
+			new Insets(5, 10, 5, 10),
 			0, 0
 		));
 
 		// Champ tag
-		mTagField = new JTextField(20);
+		mTagField = new JTextField(25);
+		DiscordTheme.styleTextField(mTagField);
 		this.add(mTagField, new GridBagConstraints(
-			1, 1,
-			1, 1,
+			0, 2,
+			2, 1,
 			1, 0,
-			GridBagConstraints.WEST,
+			GridBagConstraints.CENTER,
 			GridBagConstraints.HORIZONTAL,
-			new Insets(5, 5, 5, 10),
+			new Insets(0, 10, 20, 10),
 			0, 0
 		));
 
 		// Bouton connexion
-		mSignInButton = new JButton("Se connecter");
+		mSignInButton = new JButton("Connexion");
+		DiscordTheme.stylePrimaryButton(mSignInButton);
 		this.add(mSignInButton, new GridBagConstraints(
-			0, 2,
+			0, 3,
 			2, 1,
-			0, 0,
+			1, 0,
 			GridBagConstraints.CENTER,
-			GridBagConstraints.NONE,
-			new Insets(20, 10, 5, 10),
-			0, 0
+			GridBagConstraints.HORIZONTAL,
+			new Insets(10, 10, 10, 10),
+			0, 10
 		));
 
-		// Bouton basculer vers inscription
-		mSwitchToSignUpButton = new JButton("Pas de compte ? Créer un compte");
+		// Bouton basculer vers inscription (avec HTML pour colorier "S'inscrire")
+		mSwitchToSignUpButton = new JButton("<html>Tu n'as pas de compte ? <font color='#5865F2'>S'inscrire</font></html>");
+		DiscordTheme.styleLinkButton(mSwitchToSignUpButton);
 		this.add(mSwitchToSignUpButton, new GridBagConstraints(
-			0, 3,
+			0, 4,
 			2, 1,
 			0, 0,
 			GridBagConstraints.CENTER,

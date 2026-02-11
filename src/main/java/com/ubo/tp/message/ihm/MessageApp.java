@@ -12,6 +12,7 @@ import main.java.com.ubo.tp.message.core.database.IDatabase;
 import main.java.com.ubo.tp.message.core.session.ISession;
 import main.java.com.ubo.tp.message.core.session.ISessionObserver;
 import main.java.com.ubo.tp.message.datamodel.User;
+import main.java.com.ubo.tp.message.ihm.home.HomeView;
 import main.java.com.ubo.tp.message.ihm.login.LoginController;
 import main.java.com.ubo.tp.message.ihm.login.LoginView;
 
@@ -104,7 +105,7 @@ public class MessageApp implements ISessionObserver {
 	 */
 	protected void initGui() {
 		// Création de la vue principale
-		mMainView = new MessageAppMainView();
+		mMainView = new MessageAppMainView(mSession);
 
 		// Création de la vue de login
 		mLoginView = new LoginView();
@@ -121,6 +122,7 @@ public class MessageApp implements ISessionObserver {
 	 * pouvoir utiliser l'application</b>
 	 */
 	protected void initDirectory() {
+		String defaultDirectoryPath = "C:\\Users\\bapti\\Documents\\UBO\\M2\\IHM\\MessageApp";
 		File selectedDirectory = null;
 
 		while (!isValidExchangeDirectory(selectedDirectory)) {
@@ -128,6 +130,8 @@ public class MessageApp implements ISessionObserver {
 			fileChooser.setDialogTitle("Choisir le répertoire d'échange");
 			fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
 			fileChooser.setAcceptAllFileFilterUsed(false);
+			// Pré-sélection du dossier par défaut
+			fileChooser.setCurrentDirectory(new File(defaultDirectoryPath));
 
 			int result = fileChooser.showOpenDialog(mMainView);
 
@@ -179,29 +183,25 @@ public class MessageApp implements ISessionObserver {
 		mMainView.setVisible(true);
 	}
 
-	/**
-	 * Affiche la vue principale après connexion.
-	 */
-	private void showMainContent() {
-		// TODO: Remplacer par le vrai contenu de l'application
-		mMainView.setContentPane(mMainView.getContentPane());
-		mMainView.revalidate();
-		mMainView.repaint();
-	}
-
 	@Override
 	public void notifyLogin(User connectedUser) {
 		System.out.println("[SESSION] Utilisateur connecté : " + connectedUser.getName() + " (@" + connectedUser.getUserTag() + ")");
-		// Ici on pourrait basculer vers la vue principale de l'application
-		// showMainContent();
+		// Basculer vers la vue d'accueil
+		HomeView homeView = new HomeView(mSession);
+		mMainView.updateDisconnectMenuState();
+		mMainView.setContentPane(homeView);
+		mMainView.revalidate();
+		mMainView.repaint();
 	}
 
 	@Override
 	public void notifyLogout() {
 		System.out.println("[SESSION] Utilisateur déconnecté");
 		// Revenir à l'écran de login
+		mMainView.updateDisconnectMenuState();
 		mMainView.setContentPane(mLoginView);
 		mMainView.revalidate();
 		mMainView.repaint();
 	}
+
 }

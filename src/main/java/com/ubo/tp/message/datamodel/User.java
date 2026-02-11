@@ -113,6 +113,19 @@ public class User extends AbstractMessageAppObject implements IMessageRecipient 
 	}
 
 	@Override
+	public boolean equals(Object obj) {
+		if (this == obj) return true;
+		if (obj == null || getClass() != obj.getClass()) return false;
+		User other = (User) obj;
+		return this.getUuid().equals(other.getUuid());
+	}
+
+	@Override
+	public int hashCode() {
+			return this.getUuid().hashCode();
+	}
+
+	@Override
 	public String toString() {
 		StringBuffer sb = new StringBuffer();
 

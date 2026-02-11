@@ -1,8 +1,13 @@
 package main.java.com.ubo.tp.message.ihm.login;
 
 import java.awt.CardLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+
+import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
 
 /**
  * Vue de login contenant les panneaux d'inscription et de connexion.
@@ -25,6 +30,11 @@ public class LoginView extends JPanel {
 	protected CardLayout mCardLayout;
 
 	/**
+	 * Panneau conteneur des cartes.
+	 */
+	protected JPanel mCardContainer;
+
+	/**
 	 * Panneau d'inscription.
 	 */
 	protected SignUpPanel mSignUpPanel;
@@ -35,6 +45,11 @@ public class LoginView extends JPanel {
 	protected SignInPanel mSignInPanel;
 
 	/**
+	 * Observer pour les événements de login.
+	 */
+	protected ILoginObserver mObserver;
+
+	/**
 	 * Constructeur.
 	 */
 	public LoginView() {
@@ -43,20 +58,42 @@ public class LoginView extends JPanel {
 	}
 
 	/**
+	 * Définit l'observer pour les événements de login.
+	 */
+	public void setObserver(ILoginObserver observer) {
+		this.mObserver = observer;
+	}
+
+	/**
 	 * Initialisation de l'interface graphique.
 	 */
 	private void initGui() {
+		// Layout principal pour centrer le formulaire
+		this.setLayout(new GridBagLayout());
+		DiscordTheme.stylePanel(this);
+
+		// Conteneur pour les cartes (formulaires)
+		mCardContainer = new JPanel();
 		mCardLayout = new CardLayout();
-		this.setLayout(mCardLayout);
+		mCardContainer.setLayout(mCardLayout);
+		DiscordTheme.stylePanel(mCardContainer);
 
 		mSignUpPanel = new SignUpPanel();
 		mSignInPanel = new SignInPanel();
 
-		this.add(mSignUpPanel, SIGN_UP_PANEL);
-		this.add(mSignInPanel, SIGN_IN_PANEL);
+		mCardContainer.add(mSignUpPanel, SIGN_UP_PANEL);
+		mCardContainer.add(mSignInPanel, SIGN_IN_PANEL);
+
+		// Ajouter le conteneur centré
+		GridBagConstraints gbc = new GridBagConstraints();
+		gbc.gridx = 0;
+		gbc.gridy = 0;
+		gbc.anchor = GridBagConstraints.CENTER;
+		gbc.fill = GridBagConstraints.NONE;
+		this.add(mCardContainer, gbc);
 
 		// Afficher le panneau d'inscription par défaut
-		mCardLayout.show(this, SIGN_UP_PANEL);
+		mCardLayout.show(mCardContainer, SIGN_IN_PANEL);
 	}
 
 	/**
@@ -68,6 +105,24 @@ public class LoginView extends JPanel {
 
 		// Basculer vers inscription
 		mSignInPanel.getSwitchToSignUpButton().addActionListener(e -> showSignUpPanel());
+
+		// Bouton inscription -> notifier l'observer
+		mSignUpPanel.getSignUpButton().addActionListener(e -> {
+			if (mObserver != null) {
+				mObserver.onSignUpRequested(
+					mSignUpPanel.getName(),
+					mSignUpPanel.getTag(),
+					mSignUpPanel.getPassword()
+				);
+			}
+		});
+
+		// Bouton connexion -> notifier l'observer
+		mSignInPanel.getSignInButton().addActionListener(e -> {
+			if (mObserver != null) {
+				mObserver.onSignInRequested(mSignInPanel.getTag());
+			}
+		});
 	}
 
 	/**
@@ -75,7 +130,7 @@ public class LoginView extends JPanel {
 	 */
 	public void showSignUpPanel() {
 		mSignUpPanel.reset();
-		mCardLayout.show(this, SIGN_UP_PANEL);
+		mCardLayout.show(mCardContainer, SIGN_UP_PANEL);
 	}
 
 	/**
@@ -83,20 +138,30 @@ public class LoginView extends JPanel {
 	 */
 	public void showSignInPanel() {
 		mSignInPanel.reset();
-		mCardLayout.show(this, SIGN_IN_PANEL);
+		mCardLayout.show(mCardContainer, SIGN_IN_PANEL);
 	}
 
 	/**
-	 * Retourne le panneau d'inscription.
+	 * Affiche un message d'erreur.
 	 */
-	public SignUpPanel getSignUpPanel() {
-		return mSignUpPanel;
+	public void showError(String message) {
+		JOptionPane.showMessageDialog(
+			this,
+			message,
+			"Erreur",
+			JOptionPane.ERROR_MESSAGE
+		);
 	}
 
 	/**
-	 * Retourne le panneau de connexion.
+	 * Affiche un message de succès.
 	 */
-	public SignInPanel getSignInPanel() {
-		return mSignInPanel;
+	public void showSuccess(String title, String message) {
+		JOptionPane.showMessageDialog(
+			this,
+			message,
+			title,
+			JOptionPane.INFORMATION_MESSAGE
+		);
 	}
 }
