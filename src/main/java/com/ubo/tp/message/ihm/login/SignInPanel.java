@@ -14,6 +14,7 @@ import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
 /**
  * Panneau de connexion.
  */
+@SuppressWarnings("serial")
 public class SignInPanel extends JPanel {
 
 	/**

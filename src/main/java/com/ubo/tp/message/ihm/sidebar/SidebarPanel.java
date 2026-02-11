@@ -10,6 +10,7 @@ import javax.swing.BorderFactory;
 import main.java.com.ubo.tp.message.core.session.ISession;
 import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
 
+@SuppressWarnings("serial")
 public class SidebarPanel extends JPanel {
 
     protected ISession mSession;

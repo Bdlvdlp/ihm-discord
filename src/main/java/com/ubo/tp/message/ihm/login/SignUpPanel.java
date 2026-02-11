@@ -15,6 +15,7 @@ import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
 /**
  * Panneau d'inscription (création de compte).
  */
+@SuppressWarnings("serial")
 public class SignUpPanel extends JPanel {
 
 	/**

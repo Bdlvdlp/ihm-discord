@@ -12,6 +12,7 @@ import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
 /**
  * Vue de login contenant les panneaux d'inscription et de connexion.
  */
+@SuppressWarnings("serial")
 public class LoginView extends JPanel {
 
 	/**

@@ -11,6 +11,7 @@ import main.java.com.ubo.tp.message.core.session.ISession;
 /**
  * Classe de la vue principale de l'application.
  */
+@SuppressWarnings("serial")
 public class MessageAppMainView extends JFrame {
 
 	private ISession mSession;

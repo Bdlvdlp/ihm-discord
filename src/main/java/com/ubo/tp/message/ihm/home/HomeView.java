@@ -16,6 +16,7 @@ import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
  * elle doit contenir une sidebar pour la navigation et un panneau principal pour afficher le contenu de chaque section.
  */
 
+@SuppressWarnings("serial")
 public class HomeView extends JPanel{
 
     protected CardLayout mCardLayout;
