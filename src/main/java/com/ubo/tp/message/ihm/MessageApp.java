@@ -187,7 +187,7 @@ public class MessageApp implements ISessionObserver {
 	public void notifyLogin(User connectedUser) {
 		System.out.println("[SESSION] Utilisateur connecté : " + connectedUser.getName() + " (@" + connectedUser.getUserTag() + ")");
 		// Basculer vers la vue d'accueil
-		HomeView homeView = new HomeView(mSession);
+		HomeView homeView = new HomeView(mSession, mDataManager);
 		mMainView.updateDisconnectMenuState();
 		mMainView.setContentPane(homeView);
 		mMainView.revalidate();

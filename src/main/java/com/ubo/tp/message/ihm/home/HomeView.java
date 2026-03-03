@@ -8,6 +8,8 @@ import javax.swing.JPanel;
 
 import main.java.com.ubo.tp.message.core.session.ISession;
 import main.java.com.ubo.tp.message.ihm.sidebar.SidebarPanel;
+import main.java.com.ubo.tp.message.ihm.sidebar.UserListSidebarPanel;
+import main.java.com.ubo.tp.message.core.DataManager;
 
 import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
 
@@ -16,16 +18,20 @@ import main.java.com.ubo.tp.message.ihm.theme.DiscordTheme;
  * elle doit contenir une sidebar pour la navigation et un panneau principal pour afficher le contenu de chaque section.
  */
 
+
 @SuppressWarnings("serial")
 public class HomeView extends JPanel{
 
     protected CardLayout mCardLayout;
     protected SidebarPanel mSidebarPanel;
+    protected UserListSidebarPanel mUserListSidebarPanel;
     protected JPanel mMainPanel;
     protected ISession mSession;
+    protected DataManager mDataManager;
 
-    public HomeView(ISession session) {
+    public HomeView(ISession session, DataManager dataManager) {
         this.mSession = session;
+        this.mDataManager = dataManager;
         this.initGui();
     }
 
@@ -37,6 +43,7 @@ public class HomeView extends JPanel{
         mMainPanel = new JPanel(mCardLayout);
         DiscordTheme.stylePanel(mMainPanel);
         mSidebarPanel = new SidebarPanel(mSession);
+        mUserListSidebarPanel = new UserListSidebarPanel(mSession, mDataManager);
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0;
@@ -47,10 +54,11 @@ public class HomeView extends JPanel{
         this.add(mSidebarPanel, gbc);
 
         gbc.gridx = 1;
-        gbc.weightx = 0.8;
+        gbc.weightx = 0.6;
         this.add(mMainPanel, gbc);
-        
-    }
 
-    
+        gbc.gridx = 2;
+        gbc.weightx = 0.2;
+        this.add(mUserListSidebarPanel, gbc);
+    }
 }
